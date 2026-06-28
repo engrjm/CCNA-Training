@@ -1,0 +1,118 @@
+Day 2
+
+Exercise 04
+
+
+
+1st office 125 hosts 10.0.0.0/8
+32-7 = 25 
+4th octet, 128i
+
+10.0.0.128/25
+first usable: 10.0.0.129
+last usable: 10.0.0.254
+broadcast: 10.0.0.255
+
+next address: 10.0.1.0
+
+2nd office 2600 hosts 172.16.0.0/16
+32-11 = 21
+3rd octet, 16i
+
+172.16.16.0 /21
+first usable: 172.16.16.1
+last usable: 172.16.31.254
+broadcast: 172.16.31.255
+
+next address: 172.16.32.0
+
+3rd office 432 hosts 192.168.0.0/24
+32-9 = 23 
+3rd octet, 2i
+
+192.168.2.0/23
+first usable: 192.168.2.1
+last usable: 192.168.3.254
+broadcast: 192.168.3.255
+
+next address: 192.168.4.0
+
+@E1
+
+10.0.0.128/25
+first usable: 10.0.0.129
+last usable: 10.0.0.254
+broadcast: 10.0.0.255
+
+enable
+ conf t
+  interface ethernet 0/1
+  ip address 10.0.0.129 255.255.255.128
+  no shutdown
+  end
+
+@R1
+enable
+ conf t
+  interface ethernet 0/1
+  ip address 10.0.0.254 255.255.255.128
+  no shutdown 
+  end
+
+@E2
+172.16.16.0 /21
+first usable: 172.16.16.1
+last usable: 172.16.31.254
+broadcast: 172.16.31.255
+
+enable 
+ conf t
+  interface ethernet 0/2 
+  ip address 172.16.16.1 255.255.240.0
+  no shutdown
+  end
+
+@R2
+enable 
+ conf t
+  interface ethernet 0/2
+  ip address 172.16.31.254 255.255.240.0
+  no shutdown
+  end
+
+@E3
+192.168.2.0/23
+first usable: 192.168.2.1
+last usable: 192.168.3.254
+broadcast: 192.168.3.255
+
+enable 
+ conf t
+  interface ethernet 0/3
+  ip address 192.168.2.1 255.255.254.0
+  no shutdown
+  end
+
+@R3
+enable
+ conf t
+  interface ethernet 0/3
+  ip address 192.168.3.254 255.255.254.0
+  no shutdown
+  end
+
+
+@E1
+conf t
+ ip route 0.0.0.0 0.0.0.0 10.0.0.254
+ end
+
+@E2
+conf t
+ ip route 0.0.0.0 0.0.0.0 172.16.31.254
+ end
+
+@E3
+conf t
+ ip route 0.0.0.0 0.0.0.0 192.168.3.254
+ end
