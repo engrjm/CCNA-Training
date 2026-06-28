@@ -1,0 +1,187 @@
+CCNA-DAY2
+
+EXERCISE 3
+
+
+10.0.0.0/8
+312 users = 9 bits
+32 - 9 = 23
+3rd octet, 2i
+
+10.0.2.0/23
+10.0.4.0/23
+
+First usable address: 10.0.2.1 
+Last Usable address: 10.0.3.254
+Broadcast Address: 10.0.3.255
+
+IP Excluded: 10.0.2.1 10.0.2.30
+	     10.0.3.225 10.0.3.255
+
+
+@D1
+
+enable
+ conf t
+  interface vlan28
+   ip address 10.0.2.1 255.255.254.0
+   no shutdown
+   description ADM VLAN
+   end
+
+@R1
+enable
+conf t
+ interface ethernet 0/0 
+ ip address 10.0.3.254 255.255.254.0
+ no shutdown
+ end
+
+@D1
+ip dhcp pool adminPool
+network 10.0.2.0 255.255.254.0
+default-router 10.0.3.254 
+dns-server 10.0.2.2
+end
+
+conf t
+ip dhcp excluded-address 10.0.2.1 10.0.2.30
+ip dhcp excluded-address 10.0.3.226 10.0.3.255
+end
+
+
+@S2
+conf t
+ interface ethernet 0/0
+ ip add 10.0.2.2 255.255.254.0
+ no shutdown
+ end
+
+
+@A1
+
+enable
+ conf t
+  interface ethernet 0/2 
+   switchport mode access
+   switchport access vlan 28
+   no shutdown
+   end
+
+
+@A2
+enable
+ conf t
+  interface ethernet 0/2
+   switchport mode access
+   switchport access vlan 28
+   shutdown 
+   end
+
+@P2
+enable
+ conf t
+  interface ethernet 0/0
+  ip address dhcp
+  no shutdown
+  end 
+
+
+@P3
+enable
+ conf t
+  interface ethernet 0/0
+  ip address dhcp
+  no shutdown
+  end 
+
+
+
+
+task 2
+
+192.168.0.0/24 
+820 users = 10
+32-10 = 22
+3rd octet, 4i
+192.168.4.0/22
+
+first usable: 192.168.4.1
+last usable:192.168.7.254
+broadcast address: 192.168.7.255
+
+next address: 192.168.8.0 
+
+@D1
+
+enable
+ conf t
+  interface vlan 67
+  ip address 192.168.4.1 255.255.252.0
+  no shutdown
+  end
+
+@S1
+enable
+ conf t
+  interface ethernet 0/0 
+  ip address 192.168.4.2 255.255.252.0
+  no shutdown
+  end
+
+@R2
+enable
+ conf t 
+  interface ethernet 0/0
+  ip address 192.168.7.254 255.255.252.0
+  no shutdown
+  end
+
+@D1
+enable
+ conf t
+ ip dhcp pool financePol
+ network 192.168.4.0 255.255.252.0
+ default-router 192.168.7.254 
+ dns-server 192.168.4.2 
+ end 
+
+conf t
+  ip dhcp excluded-address 192.168.4.1 192.168.4.10
+  ip dhcp excluded-address 192.168.7.249 192.168.7.254
+  end
+
+
+@A1
+enable
+ conf t
+  interface ethernet 0/1
+   switchport mode access
+   switchport access vlan 67
+   no shutdown
+   end
+
+@P1
+enable
+ conf t
+  interface ethernet 0/0
+  ip address dhcp
+  no shutdown
+  end 
+
+@A2
+enable
+ conf t
+  interface ethernet 0/1
+   switchport mode access
+   switchport access vlan 67
+   shutdown 
+   end
+
+@P4
+enable
+ conf t
+  interface ethernet 0/0
+  ip address dhcp
+  no shutdown
+  end
